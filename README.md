@@ -1,6 +1,8 @@
 # Finevelo
 
-Magazin-Website für High-End-Bike-News: Astro (statisch), Inhalte als Markdown im Repo, gedacht für Cloudflare Pages.
+Magazin-Website für High-End-Bike-News: Astro (statisch), Inhalte als Markdown im Repo, gehostet auf GitHub Pages.
+
+**Mitarbeiten:** Regeln, Einrichtung und offene Punkte stehen in [CLAUDE.md](CLAUDE.md).
 
 ## Starten
 
@@ -16,7 +18,7 @@ Jeder Push auf `main` baut per GitHub Actions (`.github/workflows/pages.yml`) ei
 
 ## Backend und Agent
 
-- **https://www.finevelo.com/admin/**: eigenes Backend im Finevelo-Design (`src/pages/admin/index.astro`, Code in `src/admin/`). Anmeldung mit einem Fine-grained-Token des GitHub-Kontos `finevelo` (nur dieses Repo; Contents, Secrets, Actions: Read and write). Bereiche: Übersicht, Artikel (Liste, Editor mit Live-Vorschau, Bild-Upload mit Zuschnitt auf 1200×675 WebP, Entwurf/Veröffentlichen/Offline nehmen), Quellen & Firmen (`config/sources.json`), Agent (Zeitplan und Regeln in `config/agent.json`, Claude-API-Schlüssel als verschlüsseltes GitHub-Secret `ANTHROPIC_API_KEY`, Läufe, Jetzt ausführen, Probelauf). Speichern = Commit auf `main` = Neubau der Seite.
+- **https://www.finevelo.com/admin/**: eigenes Backend im Finevelo-Design (`src/pages/admin/index.astro`, Code in `src/admin/`). Anmeldung über Supabase (E-Mail + Passwort oder Login-Link), Notfall-Zugang mit einem Fine-grained-Token (nur dieses Repo; Contents, Secrets, Actions: Read and write). Bereiche: Übersicht, Artikel (Liste, Editor mit Live-Vorschau, Bild-Upload mit Zuschnitt auf 1200×675 WebP, Entwurf/Veröffentlichen/Offline nehmen), Quellen & Firmen (`config/sources.json`), Agent (Zeitplan und Regeln in `config/agent.json`, Claude-API-Schlüssel als verschlüsseltes GitHub-Secret `ANTHROPIC_API_KEY`, Läufe, Jetzt ausführen, Probelauf), Analytics (eigene cookielose Statistik). Speichern = Commit auf `main` = Neubau der Seite.
 - **/admin/cms/** (Sveltia CMS): Reserve für die großen Datentabellen (Bike-Datenbank, Guides).
 - **Agent** (`scripts/agent/`, Workflow `.github/workflows/agent.yml`): stündlicher Trigger, läuft nur zu den Zeiten aus `config/agent.json`.
   1. Liest die RSS-Feeds der Magazine nur als **Tipp** (Überschrift + kurzer Teaser). Artikelseiten der Magazine werden nie abgerufen.
@@ -72,15 +74,3 @@ Nur Fotos mit klarer Lizenz: Wikimedia Commons (CC0, CC BY, CC BY-SA, kein NC/ND
 | titanium-gravel-bike-hero.webp | Jeff Dieffenbach, Wikimedia Commons | CC BY 4.0 |
 | van-vleuten-world-champion-paint-hero.webp | KOERS. Museum van de Wielersport, Wikimedia Commons | CC0 1.0 |
 | dura-ace-di2-rear-derailleur-hero.webp | KOERS. Museum van de Wielersport, Wikimedia Commons | CC0 1.0 |
-
-## Vor dem Launch
-
-- [x] Beispielartikel ersetzt: alle sechs neu geschrieben bzw. umbenannt, dazu der Schaltgruppen-Vergleich
-- [ ] **Neue Artikel verifizieren** (stehen noch auf `sample: true`, noindex): Tarmac SL9 vs Dogma F, S-Works Epic 9, Turbo Creo 2, Flagship-Laufräder, Custom-Titan, Limited Editions, Dura-Ace vs Red vs Super Record. Alle Zahlen stammen bisher nur aus Suchmaschinen-Zusammenfassungen, weil die Quellseiten in der Recherche-Session gesperrt waren. Jede Zahl auf der verlinkten Seite prüfen, dann `sample: false`
-- [ ] Guides mit `sample: true` (alle Bike-Guides und Laufräder) nach Prüfung der Daten freischalten
-- [ ] Dogma-F-Artikel: Hinweis auf den Tarmac SL9 ergänzen (dort steht noch der SL8 als aktueller Rivale)
-- [ ] Bike-Daten prüfen und auf `"verified": true` setzen (sonst bleibt die Modellseite noindex); Quellen stehen in `sources`
-- [ ] Impressum und Datenschutz mit echten Angaben füllen
-- [ ] Newsletter-Formular (`src/components/NewsletterForm.astro`) mit Beehiiv/Buttondown verbinden
-- [ ] Analytics (Plausible/Umami) einbinden
-- [ ] Builders map: offene Punkte je Eintrag (`uncertain`) prüfen, fehlende Websites/Adressen aus dem Impressum ergänzen, Koordinaten auf Adressebene (`geo.precision: "address"`) setzen
